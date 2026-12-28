@@ -1,0 +1,8 @@
+{
+  "feed": "acme-kb-sync-demo",
+  "items": [
+    {"id": "KB-2001", "title": "Holiday calendar 2027", "body": "Acme Corp offices are closed on New Year's Day, Good Friday, and the last Friday of each quarter.", "updated_at": "2026-12-01T09:00:00Z"},
+    {"id": "KB-2002", "title": "Badge replacement", "body": "Lost badges must be reported to facilities within 24 hours. Replacement badges cost 15 USD and are issued within two business days.", "updated_at": "2026-12-02T09:00:00Z"},
+    {"id": "KB-2003", "title": "Guest Wi-Fi", "body": "Guests connect to the Acme-Guest network. Guest sessions expire after 12 hours and cannot reach internal systems.", "updated_at": "2026-12-03T09:00:00Z"}
+  ]
+}

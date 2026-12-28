@@ -1,0 +1,3 @@
+RESTRICTED
+
+Leadership compensation bands for Acme Corp are maintained by the People Committee. Access is limited to platform administrators and security administrators.

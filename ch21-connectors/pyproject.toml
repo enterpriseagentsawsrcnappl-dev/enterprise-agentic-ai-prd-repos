@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ch21-connectors"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "agentic-core==0.1.0",
+  "beautifulsoup4==4.15.0",
+  "httpx==0.29.0",
+  "langchain-core==1.9.7",
+  "langchain-openai==1.8.11",
+  "psycopg[binary]==3.3.11",
+  "pyjwt==2.15.1",
+  "pypdf==7.4.2",
+  "python-docx==1.2.0",
+  "redis==8.2.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["agentic*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+omit = [
+  "agentic/embeddings/embeddings.py",
+  "agentic/identity/rbac.py",
+  "agentic/knowledge/ingestion/parsers.py",
+  "agentic/knowledge/ingestion/preprocess.py",
+  "agentic/knowledge/service.py",
+]

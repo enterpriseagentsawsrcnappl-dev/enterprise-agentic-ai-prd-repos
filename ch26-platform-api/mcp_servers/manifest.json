@@ -1,0 +1,194 @@
+{
+  "manifest_version": "1.0",
+  "description": "MCP tool contract registry (contracts/mcp/tool-contract.md). Each entry is loaded by backend/mcp/registry.py. Tools run in-process for local development; the transport field also allows stdio or http servers once they are approved.",
+  "tools": [
+    {
+      "name": "knowledge.search",
+      "version": "1.0.0",
+      "server": "knowledge-mcp",
+      "transport": "in_process",
+      "module": "agentic.mcp.servers.knowledge_server",
+      "function": "knowledge_search",
+      "inject_context": true,
+      "risk": "read_only",
+      "description": "Hybrid (vector + full-text, RRF-fused) search over one knowledge collection. Results are filtered by tenant and by the caller's clearance before any content is returned.",
+      "owner": "knowledge-platform",
+      "trust_level": "first_party",
+      "required_permissions": ["knowledge:read"],
+      "policy_id": "platform.authz",
+      "timeout_ms": 5000,
+      "max_output_bytes": 65536,
+      "network_allowlist": [],
+      "enabled": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["collection_id", "query"],
+        "additionalProperties": false,
+        "properties": {
+          "collection_id": {"type": "string", "format": "uuid"},
+          "query": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "top_k": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["hits"],
+        "properties": {
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["chunk_id", "file_name", "content", "citation", "score"],
+              "properties": {
+                "chunk_id": {"type": "string"},
+                "file_name": {"type": "string"},
+                "page": {"type": ["integer", "null"]},
+                "section": {"type": ["string", "null"]},
+                "content": {"type": "string"},
+                "citation": {"type": "string"},
+                "score": {"type": "number"}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "tickets.search",
+      "version": "1.0.0",
+      "server": "ticketing-mcp",
+      "transport": "in_process",
+      "module": "agentic.mcp.servers.ticket_server",
+      "function": "tickets_search",
+      "inject_context": true,
+      "risk": "read_only",
+      "description": "Search the enterprise ticket system (demo backend) by free text and status. Read-only.",
+      "owner": "service-desk",
+      "trust_level": "first_party",
+      "required_permissions": ["runs:read"],
+      "policy_id": "platform.authz",
+      "timeout_ms": 3000,
+      "max_output_bytes": 32768,
+      "network_allowlist": [],
+      "enabled": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["query"],
+        "additionalProperties": false,
+        "properties": {
+          "query": {"type": "string", "minLength": 1, "maxLength": 300},
+          "status": {"type": "string", "enum": ["open", "in_progress", "closed", "any"], "default": "any"}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["tickets"],
+        "properties": {
+          "tickets": {"type": "array", "items": {"type": "object", "required": ["id", "title", "status"]}}
+        }
+      }
+    },
+    {
+      "name": "tickets.create",
+      "version": "1.0.0",
+      "server": "ticketing-mcp",
+      "transport": "in_process",
+      "module": "agentic.mcp.servers.ticket_server",
+      "function": "tickets_create",
+      "inject_context": true,
+      "risk": "internal_write",
+      "description": "Create a ticket in the enterprise ticket system. Side effect: requires human approval before execution.",
+      "owner": "service-desk",
+      "trust_level": "first_party",
+      "required_permissions": ["runs:create"],
+      "policy_id": "platform.authz",
+      "timeout_ms": 3000,
+      "max_output_bytes": 8192,
+      "network_allowlist": [],
+      "enabled": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["title", "priority"],
+        "additionalProperties": false,
+        "properties": {
+          "title": {"type": "string", "minLength": 5, "maxLength": 140},
+          "description": {"type": "string", "maxLength": 4000},
+          "priority": {"type": "string", "enum": ["low", "medium", "high"]}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["ticket"],
+        "properties": {"ticket": {"type": "object", "required": ["id", "title", "status"]}}
+      }
+    },
+    {
+      "name": "tickets.notify_stakeholder",
+      "version": "1.0.0",
+      "server": "ticketing-mcp",
+      "transport": "in_process",
+      "module": "agentic.mcp.servers.ticket_server",
+      "function": "tickets_notify",
+      "inject_context": true,
+      "risk": "external_write",
+      "description": "Send a notification to an external stakeholder about a ticket. External communication: requires human approval.",
+      "owner": "service-desk",
+      "trust_level": "first_party",
+      "required_permissions": ["runs:create"],
+      "policy_id": "platform.authz",
+      "timeout_ms": 3000,
+      "max_output_bytes": 8192,
+      "network_allowlist": [],
+      "enabled": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["ticket_id", "recipient", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {"type": "string", "pattern": "^TKT-[0-9]{4,}$"},
+          "recipient": {"type": "string", "format": "email", "maxLength": 254},
+          "message": {"type": "string", "minLength": 10, "maxLength": 2000}
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["delivery"],
+        "properties": {"delivery": {"type": "object", "required": ["status"]}}
+      }
+    },
+    {
+      "name": "web.fetch",
+      "version": "1.0.0",
+      "server": "web-research-mcp",
+      "transport": "in_process",
+      "module": "agentic.mcp.servers.web_research_server",
+      "function": "web_fetch",
+      "inject_context": false,
+      "risk": "read_only",
+      "description": "Fetch a page from an allowlisted intranet host. Any other host is refused (SSRF and egress control). Demo: returns fixture content only.",
+      "owner": "research-platform",
+      "trust_level": "approved_third_party",
+      "required_permissions": ["runs:create"],
+      "policy_id": "platform.authz",
+      "timeout_ms": 4000,
+      "max_output_bytes": 65536,
+      "network_allowlist": ["docs.intranet.example"],
+      "enabled": true,
+      "input_schema": {
+        "type": "object",
+        "required": ["url"],
+        "additionalProperties": false,
+        "properties": {"url": {"type": "string", "format": "uri", "maxLength": 2048}}
+      },
+      "output_schema": {
+        "type": "object",
+        "required": ["url", "status", "content"],
+        "properties": {
+          "url": {"type": "string"},
+          "status": {"type": "integer"},
+          "content": {"type": "string"}
+        }
+      }
+    }
+  ]
+}

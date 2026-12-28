@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ch42-evaluation"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "agentic-core==0.1.0",
+  "beautifulsoup4==4.15.0",
+  "httpx==0.29.0",
+  "jsonschema==4.26.0",
+  "langchain-core==1.9.7",
+  "langchain-openai==1.8.11",
+  "langgraph-checkpoint-postgres==3.3.0",
+  "langgraph==1.3.6",
+  "mcp==1.30.0",
+  "openai==3.76.1",
+  "psycopg[binary]==3.3.11",
+  "pyjwt==2.15.1",
+  "pypdf==7.4.2",
+  "python-docx==1.2.0",
+  "redis==8.2.1",
+  "strands-agents==1.71.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["agentic*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+omit = [
+  "agentic/agent_sdk/contracts.py",
+  "agentic/agents/common.py",
+  "agentic/agents/knowledge_assistant.py",
+  "agentic/agents/registry.py",
+  "agentic/agents/research_agent.py",
+  "agentic/embeddings/embeddings.py",
+  "agentic/governance/audit.py",
+  "agentic/hub/approvals.py",
+  "agentic/identity/rbac.py",
+  "agentic/knowledge/ingestion/parsers.py",
+  "agentic/knowledge/ingestion/preprocess.py",
+  "agentic/knowledge/service.py",
+  "agentic/llm/gateway.py",
+  "agentic/llm/offline.py",
+  "agentic/mcp/registry.py",
+  "agentic/mcp/tool_gateway.py",
+  "agentic/mcp/transports.py",
+  "agentic/memory/service.py",
+  "agentic/policy/pdp.py",
+  "agentic/workflows/workflow_agent.py",
+]

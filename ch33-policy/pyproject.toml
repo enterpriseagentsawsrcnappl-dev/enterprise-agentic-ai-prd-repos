@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ch33-policy"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "agentic-core==0.1.0",
+  "httpx==0.29.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["agentic*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

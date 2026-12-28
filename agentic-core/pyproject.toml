@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-core"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "starlette==1.11.2",
+  "fastapi==0.169.0",
+  "opentelemetry-api==1.46.2",
+  "opentelemetry-exporter-otlp-proto-http==1.46.2",
+  "opentelemetry-sdk==1.46.2",
+  "psycopg-pool==3.3.4",
+  "psycopg[binary]==3.3.11",
+  "pydantic-settings==2.16.4",
+  "pydantic==2.14.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["agentic*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

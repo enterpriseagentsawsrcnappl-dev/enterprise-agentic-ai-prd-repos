@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ch57-reference-apps"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "agentic-core==0.1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["agentic*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

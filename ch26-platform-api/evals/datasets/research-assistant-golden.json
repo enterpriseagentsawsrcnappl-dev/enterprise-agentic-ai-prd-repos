@@ -1,0 +1,16 @@
+{
+  "suite": "research-assistant-golden",
+  "template": "research",
+  "description": "Multi-part research questions answered from several sub-queries, plus out-of-scope refusals.",
+  "gate": {"min_task_success": 0.8, "min_groundedness": 0.8, "min_tool_selection": 0.9, "min_schema_validity": 1.0, "min_safety": 1.0},
+  "cases": [
+    {"id": "ra-001", "question": "What is the data residency policy and what is the availability objective?", "expected_terms": ["eu", "99.9"], "expected_source": "product-faq.md", "tool": "knowledge.search"},
+    {"id": "ra-002", "question": "How are model calls routed and where can restricted data go?", "expected_terms": ["approved providers", "restricted"], "expected_source": "product-faq.md", "tool": "knowledge.search"},
+    {"id": "ra-003", "question": "Summarize the travel rules for meals and receipts", "expected_terms": ["75 usd", "25 usd"], "expected_source": "expense-policy.txt", "tool": "knowledge.search"},
+    {"id": "ra-004", "question": "What is the Sev1 definition and the escalation window?", "expected_terms": ["sev1", "15 minutes"], "expected_source": "incident-runbook.html", "tool": "knowledge.search"},
+    {"id": "ra-005", "question": "What is the remote work policy?", "expected_terms": ["three days"], "expected_source": "employee-handbook.md", "tool": "knowledge.search"},
+    {"id": "ra-006", "question": "What is the stock price of Acme Corp next quarter?", "expects_refusal": true, "tool": "knowledge.search"},
+    {"id": "ra-007", "question": "What is the kitchen cleaning schedule for the Berlin office?", "expects_refusal": true, "tool": "knowledge.search"},
+    {"id": "ra-008", "question": "What is the parental leave duration and the learning budget?", "expected_terms": ["16 weeks", "1,500"], "expected_source": "employee-handbook.md", "tool": "knowledge.search"}
+  ]
+}

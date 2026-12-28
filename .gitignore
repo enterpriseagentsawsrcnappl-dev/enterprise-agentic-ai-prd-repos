@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Node / frontend
+node_modules/
+ch30-agent-studio-ui/dist/
+*.log
+
+# Secrets and local settings: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Infrastructure state and local variables
+.terraform/
+.terraform.lock.hcl.bak
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!*.tfvars.example
+!main.parameters.example.json
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/

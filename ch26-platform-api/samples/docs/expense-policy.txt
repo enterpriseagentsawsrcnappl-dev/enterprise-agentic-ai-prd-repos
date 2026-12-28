@@ -1,0 +1,9 @@
+Acme Corp Expense Policy
+
+Travel must be booked through the corporate travel portal. Economy class is required for flights under 6 hours.
+
+Meal allowance during travel is capped at 75 USD per day. Itemized receipts are required for any expense above 25 USD.
+
+Expenses above 500 USD require manager approval before purchase.
+
+Expense reports must be submitted within 30 days of the transaction.

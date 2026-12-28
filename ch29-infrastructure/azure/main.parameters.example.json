@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "namePrefix": { "value": "agentic" },
+    "environmentName": { "value": "dev" },
+    "apiImageTag": { "value": "REPLACE_WITH_GIT_SHA" },
+    "opaImageTag": { "value": "REPLACE_WITH_GIT_SHA" },
+    "postgresAdminPassword": { "value": "REPLACE_IN_SHELL_NOT_IN_FILE" },
+    "jwtSecret": { "value": "REPLACE_IN_SHELL_NOT_IN_FILE" }
+  }
+}

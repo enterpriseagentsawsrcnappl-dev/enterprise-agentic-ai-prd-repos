@@ -1,0 +1,75 @@
+# Local stack for the chapter repos: PostgreSQL 16 + pgvector, Redis, OPA, FastAPI API, React UI.
+#   Start:  docker compose up --build            (from this folder)
+#   UI:     http://localhost:25173
+#   Swagger UI: http://localhost:28000/docs      OpenAPI 3.1: http://localhost:28000/openapi.json
+#   Host ports are offset (25432, 26379, 28181, 28000, 25173) so this stack can run next to
+#   the monorepo stack (15432, 16379, 18181, 18000, 15173).
+# Local development only. Credentials are placeholders and are never reused in Azure.
+name: agentic-chapters
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: agentic
+      POSTGRES_USER: agentic
+      POSTGRES_PASSWORD: local_dev_only_change_me
+    ports: ["25432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Schema from ch26-platform-api; the first start applies the files in order.
+      - ./ch26-platform-api/database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentic -d agentic"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["26379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  opa:
+    build:
+      context: ./ch33-policy
+      dockerfile: Dockerfile.opa
+    ports: ["28181:8181"]
+
+  api:
+    build:
+      context: .
+      dockerfile: ch26-platform-api/Dockerfile
+    environment:
+      ENVIRONMENT: local
+      DATABASE_URL: postgresql://agentic:local_dev_only_change_me@postgres:5432/agentic
+      REDIS_URL: redis://redis:6379/0
+      OPA_URL: http://opa:8181
+      JWT_SECRET: local-dev-only-secret-change-me-0123456789
+      DEMO_SEED: "true"
+      DEMO_PASSWORD: Demo#2026
+      LLM_PROVIDER: offline
+      EMBEDDING_PROVIDER: local_hash
+      ALLOW_PRIVATE_EGRESS: "true"
+      DEMO_CONNECTOR_BASE_URL: http://api:8000
+    ports: ["28000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      opa: { condition: service_started }
+
+  ui:
+    build:
+      context: ./ch30-agent-studio-ui
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    ports: ["25173:5173"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  pgdata:

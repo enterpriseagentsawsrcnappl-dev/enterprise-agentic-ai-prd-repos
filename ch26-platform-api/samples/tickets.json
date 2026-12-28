@@ -1,0 +1,8 @@
+[
+  {"id": "TKT-0101", "title": "VPN outage for the Berlin office", "description": "Users in the Berlin office cannot reach the VPN gateway since 08:10.", "status": "in_progress", "priority": "high"},
+  {"id": "TKT-0102", "title": "Laptop refresh request for new hire", "description": "Standard laptop refresh for an engineer starting Monday.", "status": "open", "priority": "low"},
+  {"id": "TKT-0103", "title": "Expense report rejected without reason", "description": "Finance rejected expense report EX-778 with no comment.", "status": "open", "priority": "medium"},
+  {"id": "TKT-0104", "title": "Access request for the analytics warehouse", "description": "Analyst needs read access to the analytics warehouse schema sales.", "status": "closed", "priority": "medium"},
+  {"id": "TKT-0105", "title": "Printer offline on floor 3", "description": "Shared printer on floor 3 reports offline status.", "status": "open", "priority": "low"},
+  {"id": "TKT-0106", "title": "Urgent: payment gateway latency", "description": "Checkout latency above 2 seconds for EU customers since yesterday.", "status": "in_progress", "priority": "high"}
+]
