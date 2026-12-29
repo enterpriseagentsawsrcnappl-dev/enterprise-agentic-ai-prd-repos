@@ -18,7 +18,7 @@ from agentic.agents.registry import (
     supports,
 )
 from agentic.llm.offline import NO_EVIDENCE
-from tests.unit.support_prd_003_agent_hub import (
+from tests.unit.support_agent_hub import (
     FakeGateway,
     FakeLLM,
     FakeMemory,

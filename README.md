@@ -1,10 +1,9 @@
-# PRD repositories
+# Agentic AI platform repositories
 
-One repository per book chapter (PRD), plus `agentic-core` for shared code.
+One repository per book chapter, plus `agentic-core` for shared code.
 Each chapter repo is independent. Its only shared package is `agentic-core`. Where a repo runs chapter code from another repo, that code is bundled (copied) into it, and the repo's README lists each copy with its owner.
 Each folder is a standalone git repository with its own `pyproject.toml`, tests and
-README. The chapter numbers follow the book's 60-chapter contents
-(`EAIP_v104_Consolidated_PRDs_Implementations_EPUB/BOOK-INDEX.md`).
+README. The chapter numbers follow the book's 60-chapter contents.
 
 | Repo | Chapter | Summary |
 |---|---|---|
@@ -37,6 +36,17 @@ tools/check_all.sh            # installs every repo, imports every module, runs 
 ```
 
 Requirements: Python 3.12, Node 22, and optionally Terraform and Bicep.
+
+## docs/ folder in each chapter repo
+
+Every chapter folder (`ch11-...` to `ch57-...`) has a `docs/` folder with four diagram files, and its README links to them:
+
+| File | Diagram |
+|---|---|
+| `docs/architecture.md` | Components and how they relate |
+| `docs/request-flow.md` | Sequence of one request through the API, agent, tools or store |
+| `docs/agentic-flow.md` | The agent's loop and states (or the module's main control flow where the chapter is library code) |
+| `docs/mcp-agent-invocations.md` | How the agent calls MCP tools or the tool registry, with its policy and approval checks |
 
 ## Run the stack (Docker Compose)
 
@@ -103,8 +113,7 @@ It is not RFC 9457 problem details.
 
 ## Source of truth
 
-These repos are now the source of truth for the code. The monorepo
-(`enterprise-agentic-ai-prd-pack/`) is kept as the original pack and the compose stack
+These repos are now the source of truth for the code. The original monorepo pack is kept as a reference and the compose stack
 it was built with. Its code is not updated with the fixes made here, so do not regenerate
 these repos from it.
 

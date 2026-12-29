@@ -1,4 +1,4 @@
-"""Governed agent memory (PRD-008).
+"""Governed agent memory.
 
 Four memory types, one table (memory_records):
   short_term  conversation turn with a TTL (expires_at)

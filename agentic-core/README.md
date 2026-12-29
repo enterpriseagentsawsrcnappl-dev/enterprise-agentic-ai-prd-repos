@@ -2,6 +2,7 @@
 
 **Shared core.** Configuration, database access, the error envelope, observability primitives and pagination shared by every chapter repo.
 
+
 ## Contents
 
 | File | Purpose |
@@ -32,7 +33,7 @@
 
 ## Install
 
-This repo installs on its own, with `agentic-core` alongside it. Run from the `prd-repos` folder:
+This repo installs on its own, with `agentic-core` alongside it. Run from the monorepo root folder:
 
 ```bash
 pip install -e agentic-core
@@ -41,7 +42,7 @@ pip install -e agentic-core
 
 ## Tests
 
-56 unit tests in `tests/unit/`.
+55 unit tests in `tests/unit/`.
 
 ```bash
 cd agentic-core

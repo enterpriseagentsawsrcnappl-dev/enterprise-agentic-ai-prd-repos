@@ -1,4 +1,4 @@
-"""Human approval tasks (PRD-003): created by a graph gate, decided by an authorised human, expiring.
+"""Human approval tasks: created by a graph gate, decided by an authorised human, expiring.
 
 Creation is idempotent per (run_id, gate_key): when a graph resumes and re-enters its gate,
 it finds the existing row instead of opening a second approval.

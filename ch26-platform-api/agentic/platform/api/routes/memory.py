@@ -1,4 +1,4 @@
-"""Agent memory API (PRD-008): list, add semantic facts, export, erase, and tenant on/off switch."""
+"""Agent memory API: list, add semantic facts, export, erase, and tenant on/off switch."""
 
 from __future__ import annotations
 

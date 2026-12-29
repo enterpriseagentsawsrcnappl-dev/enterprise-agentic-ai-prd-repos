@@ -1,4 +1,4 @@
-"""Framework-neutral Agent SDK contracts (PRD-002, ADR-002).
+"""Framework-neutral Agent SDK contracts (ADR-002).
 
 Public API payloads never contain LangGraph or Strands objects. Adapters translate
 these contracts into framework calls and back again.

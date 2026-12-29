@@ -1,4 +1,4 @@
-"""Unit tests for the PRD-005 tool registry: manifest loading, contract checks, tenant enablement."""
+"""Unit tests for the tool registry: manifest loading, contract checks, tenant enablement."""
 
 from __future__ import annotations
 

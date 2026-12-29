@@ -1,4 +1,4 @@
-"""Unit tests for the PRD-005 tool transports. The target module is a fake injected into sys.modules."""
+"""Unit tests for the tool transports. The target module is a fake injected into sys.modules."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import pytest
 from agentic.mcp import transports
 from agentic.mcp.transports import InProcessTransport, transport_for
 
-MODULE = "tests_fake_tool_module_prd_005"
+MODULE = "tests_fake_tool_module_transports"
 
 
 @pytest.fixture
@@ -77,7 +77,7 @@ def test_resolved_callables_are_cached_per_module_and_function(fake_module, monk
 
 def test_unknown_module_raises_import_error(fake_module):
     with pytest.raises(ModuleNotFoundError):
-        InProcessTransport().call(_tool(module="no.such.module_prd_005"), {}, {})
+        InProcessTransport().call(_tool(module="no.such.module_transports"), {}, {})
 
 
 def test_transport_factory_returns_in_process_transport_for_in_process_tools():

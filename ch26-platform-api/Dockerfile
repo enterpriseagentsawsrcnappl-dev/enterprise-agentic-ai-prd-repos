@@ -1,4 +1,4 @@
-# Platform API image. Build from the prd-repos folder so agentic-core is in the context:
+# Platform API image. Build from the monorepo folder so agentic-core is in the context:
 #   docker build -f ch26-platform-api/Dockerfile -t agentic-platform-api:local .
 FROM python:3.12-slim AS base
 

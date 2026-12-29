@@ -1,4 +1,4 @@
-"""In-memory fakes shared by the PRD-003 unit tests (no database, LLM, tool or network calls)."""
+"""In-memory fakes shared by the agent hub unit tests (no database, LLM, tool or network calls)."""
 
 from __future__ import annotations
 

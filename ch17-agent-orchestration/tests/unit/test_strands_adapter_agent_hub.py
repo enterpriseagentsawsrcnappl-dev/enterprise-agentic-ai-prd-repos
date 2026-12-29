@@ -18,7 +18,7 @@ from agentic.runtime.strands_adapter import (
     _model_for,
     run_knowledge_with_strands,
 )
-from tests.unit.support_prd_003_agent_hub import FakeGateway, FakeMemory, make_ctx, make_deps, make_hit, make_spec
+from tests.unit.support_agent_hub import FakeGateway, FakeMemory, make_ctx, make_deps, make_hit, make_spec
 
 LEAVE_HIT = make_hit("c1", "Sixteen weeks of paid parental leave are provided.", score=0.9,
                      citation="policy.pdf#c1", file_name="policy.pdf", page=1)

@@ -1,4 +1,4 @@
-"""Strands Agents adapter (PRD-002, ADR-002).
+"""Strands Agents adapter (ADR-002).
 
 The adapter maps AgentSpec and RunContext onto a strands.Agent. Tools are thin wrappers
 that call the ToolGateway, so Strands never talks to a tool, the network or the model

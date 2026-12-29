@@ -1,8 +1,8 @@
-"""Policy decision point (PRD-010): OPA over HTTP with fail-closed semantics.
+"""Policy decision point: OPA over HTTP with fail-closed semantics.
 
 If OPA cannot answer within the timeout, or answers with an unexpected shape, the
 decision is DENY with reason `policy_unavailable`. Read-only tools are not exempt:
-the PRD requires denial "when policy decision is deny or unavailable".
+the platform requires denial "when policy decision is deny or unavailable".
 """
 
 from __future__ import annotations

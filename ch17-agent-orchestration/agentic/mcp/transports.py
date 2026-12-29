@@ -3,7 +3,7 @@
 An in-process tool is a FastMCP-decorated function in mcp_servers/. The same module can
 also be started as a standalone MCP server over stdio for an external MCP client. The
 stdio/http transports are reserved in the manifest schema and are rejected until a server
-has been reviewed and approved (PRD-005: stdio is for local development only).
+has been reviewed and approved (stdio is for local development only).
 """
 
 from __future__ import annotations

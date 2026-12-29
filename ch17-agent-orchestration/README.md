@@ -2,14 +2,129 @@
 
 **Book chapter 17: Multi-Agent Orchestration with Strands and LangGraph.** Agent hub: LangGraph agents (research, knowledge assistant), the runtime that runs them, the Strands adapter and approvals.
 
+## Architecture and flow diagrams
+
+### Architecture
+
+```mermaid
+flowchart LR
+  Host["Host API caller (outside this chapter)"] --> RT["AgentRuntime in runtime.py"]
+  RT --> Reg["TEMPLATES in agents registry"]
+  Reg --> RA["research_agent build_graph"]
+  Reg --> KA["knowledge_assistant build_graph"]
+  RT --> SA["run_knowledge_with_strands in strands_adapter.py"]
+  SA --> SM["OfflineStrandsModel local stand-in or OpenAIModel"]
+  RA --> Deps["AgentDeps in common.py"]
+  KA --> Deps
+  SA --> Deps
+  Deps --> TG["ToolGateway in tool_gateway.py"]
+  Deps --> LLM["LLMGateway in gateway.py"]
+  Deps --> Mem["MemoryService in memory service.py"]
+  Deps --> Appr["ApprovalService in hub approvals.py"]
+  TG --> Reg2["ToolRegistry and PolicyDecisionPoint"]
+  TG --> Knw["KnowledgeService search"]
+  LLM --> Off["OfflineChatModel local stand-in"]
+  LLM --> Az["Azure OpenAI chat deployment"]
+  RT --> PG[("PostgreSQL agent_runs, checkpoints, run_events")]
+  Mem --> PG
+  Appr --> PG
+  Knw --> PG
+```
+
+Source: [`docs/architecture.md`](docs/architecture.md)
+
+### Request flow
+
+```mermaid
+sequenceDiagram
+  participant Host as "Host API (outside this chapter)"
+  participant RT as "AgentRuntime"
+  participant DB as "PostgreSQL"
+  participant G as "knowledge graph nodes"
+  participant TG as "ToolGateway"
+  participant LLM as "LLMGateway"
+  Host->>RT: submit(run_id)
+  RT->>DB: load agent_runs, agents, users
+  RT->>DB: read tenant_settings token budget
+  RT->>DB: UPDATE status running
+  RT->>G: graph.invoke with thread_id run_id
+  G->>DB: recall memory_records if enabled
+  G->>TG: invoke knowledge.search per collection
+  TG-->>G: hits with citations
+  G->>LLM: invoke cited answer prompt
+  LLM-->>G: answer text
+  G->>G: verify_grounding
+  G->>DB: write episodic memory when grounded
+  G-->>RT: output in graph state
+  RT->>DB: UPDATE status succeeded and output
+  RT->>DB: INSERT run.succeeded into run_events
+  Host->>DB: GET events after cursor, read run output
+```
+
+Source: [`docs/request-flow.md`](docs/request-flow.md)
+
+### Agentic flow
+
+```mermaid
+stateDiagram-v2
+  [*] --> queued
+  queued --> running : worker runs _execute
+  state running {
+    [*] --> recall
+    recall --> retrieve
+    retrieve --> answer
+    answer --> verify
+    verify --> remember
+    remember --> [*]
+  }
+  running --> waiting_approval : gate interrupt in workflow template
+  waiting_approval --> running : resume with decision
+  running --> succeeded : graph returns output
+  running --> failed : AppError or BudgetExceeded or worker crash
+  running --> cancelled : RunCancelled
+  succeeded --> [*]
+  failed --> [*]
+  cancelled --> [*]
+```
+
+Source: [`docs/agentic-flow.md`](docs/agentic-flow.md)
+
+### MCP and agent invocations
+
+```mermaid
+sequenceDiagram
+  participant Node as "retrieve in common.py"
+  participant TG as "ToolGateway"
+  participant Reg as "ToolRegistry"
+  participant PDP as "PolicyDecisionPoint OPA"
+  participant TP as "InProcessTransport"
+  participant KS as "knowledge_search via bound KnowledgeService"
+  participant DB as "tool_invocations and audit"
+  Node->>TG: invoke knowledge.search with collection_id, query, top_k
+  TG->>Reg: get effective tool for tenant
+  TG->>TG: validate arguments with input_schema
+  TG->>PDP: decide tool.invoke with approved false
+  PDP-->>TG: allow
+  TG->>TP: call with tenant context injected
+  TP->>KS: search under timeout
+  KS-->>TP: hits
+  TP-->>TG: output
+  TG->>TG: validate output size and schema
+  TG->>DB: INSERT tool_invocations and audit record
+  TG-->>Node: ToolOutcome succeeded with hits
+  Node->>Node: merge hits and emit knowledge.retrieved
+```
+
+Source: [`docs/mcp-agent-invocations.md`](docs/mcp-agent-invocations.md)
+
 ## Contents
 
 | File | Purpose |
 |---|---|
 | `agentic/agents/common.py` | Shared building blocks for the agent templates (used by LangGraph graphs and the Strands adapter). |
-| `agentic/agents/knowledge_assistant.py` | Enterprise knowledge assistant, implemented as a LangGraph StateGraph. |
+| `agentic/agents/knowledge_assistant.py` | Enterprise knowledge assistant (reference app 3), implemented as a LangGraph StateGraph. |
 | `agentic/agents/registry.py` | Agent template registry: maps a template name to its LangGraph builder and default configuration. |
-| `agentic/agents/research_agent.py` | Research assistant, implemented as a LangGraph StateGraph. |
+| `agentic/agents/research_agent.py` | Research assistant (reference app 1), implemented as a LangGraph StateGraph. |
 | `agentic/hub/approvals.py` | Human approval tasks: created by a graph gate, decided by an authorised human, expiring. |
 | `agentic/runtime/runtime.py` | Agent runtime: executes runs, pauses for approval, resumes, cancels. |
 | `agentic/runtime/strands_adapter.py` | Strands Agents adapter. |
@@ -60,7 +175,7 @@ These modules are copies of the owning repo's files, so this repo runs without i
 
 ## Install
 
-This repo installs on its own, with `agentic-core` alongside it. Run from the `prd-repos` folder:
+This repo installs on its own, with `agentic-core` alongside it. Run from the monorepo root folder:
 
 ```bash
 pip install -e agentic-core

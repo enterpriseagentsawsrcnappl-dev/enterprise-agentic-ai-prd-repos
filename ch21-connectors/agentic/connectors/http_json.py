@@ -1,4 +1,4 @@
-"""Connector framework (PRD-014) with one implemented kind: http_json.
+"""Connector framework  with one implemented kind: http_json.
 
 A connector has typed configuration (base_url, path, allowlisted_hosts), no secrets in its
 row, a health test, an enable/disable switch and an incremental sync with a checkpoint

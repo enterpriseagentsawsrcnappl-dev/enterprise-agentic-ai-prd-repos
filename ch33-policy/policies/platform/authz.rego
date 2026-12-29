@@ -1,6 +1,6 @@
 package platform.authz
 
-# Policy decision point bundle (PRD-010). Versioned: bump policy_version with every change
+# Policy decision point bundle. Versioned: bump policy_version with every change
 # and run `opa test policies` in CI before a bundle is signed and published.
 #
 # Input contract (built by backend/policy/pdp.py):

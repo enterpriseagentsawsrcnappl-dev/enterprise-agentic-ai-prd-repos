@@ -1,7 +1,7 @@
 """Structured JSON logging with trace, tenant and actor correlation.
 
 Message bodies must never contain prompts, documents or secrets; callers log
-identifiers and sizes only (PRD-013 redaction requirement).
+identifiers and sizes only (redaction requirement).
 """
 
 from __future__ import annotations

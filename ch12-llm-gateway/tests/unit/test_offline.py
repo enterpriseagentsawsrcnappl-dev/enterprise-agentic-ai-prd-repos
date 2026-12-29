@@ -1,4 +1,4 @@
-"""Unit tests for the deterministic offline extractive model (PRD-004)."""
+"""Unit tests for the deterministic offline extractive model."""
 
 from __future__ import annotations
 

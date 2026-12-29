@@ -1,4 +1,4 @@
-"""Operational views (PRD-013, PRD-017): run KPIs, cost by agent and model, and run traces.
+"""Operational views: run KPIs, cost by agent and model, and run traces.
 
 All queries are tenant-scoped. Data comes from the system of record (agent_runs, run_events,
 tool_invocations, policy_decisions, approvals), so the dashboard reconciles with the audit trail.

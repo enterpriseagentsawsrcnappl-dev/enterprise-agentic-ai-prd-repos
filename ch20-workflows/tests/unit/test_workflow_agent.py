@@ -1,4 +1,4 @@
-"""Unit tests for the PRD-015 workflow agent: intent rules, approval gate and LangGraph nodes.
+"""Unit tests for the workflow agent: intent rules, approval gate and LangGraph nodes.
 
 Every collaborator (tool gateway, approvals, LLM, memory) is an in-memory fake.
 """

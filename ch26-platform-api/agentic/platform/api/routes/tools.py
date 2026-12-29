@@ -1,4 +1,4 @@
-"""MCP tool registry, direct tool invocation, and policy simulation and decisions (PRD-005, PRD-010)."""
+"""MCP tool registry, direct tool invocation, and policy simulation and decisions."""
 
 from __future__ import annotations
 

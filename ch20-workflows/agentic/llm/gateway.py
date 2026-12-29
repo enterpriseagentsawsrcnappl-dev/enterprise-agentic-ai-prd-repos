@@ -1,4 +1,4 @@
-"""LLM Gateway and model router (PRD-004).
+"""LLM Gateway and model router.
 
 Platform services never construct provider clients directly. They call LLMGateway.invoke(),
 which applies: routing by data classification, token budgets, bounded retries, fallback
@@ -109,7 +109,7 @@ class LLMGateway:
 
     def _call_with_retries(self, model: BaseChatModel, messages: Sequence[BaseMessage], classification: str) -> tuple[str, float, bool]:
         last_error: Exception | None = None
-        for attempt in range(3):  # bounded: no unbounded retries (PRD-002)
+        for attempt in range(3):  # bounded: no unbounded retries
             started = time.perf_counter()
             try:
                 result = model.invoke(list(messages))

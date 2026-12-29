@@ -1,4 +1,4 @@
-"""Content-type detection and parsing (PRD-006: scan -> parse).
+"""Content-type detection and parsing (scan -> parse).
 
 Type is decided from the file extension AND the leading bytes, so a renamed
 executable or a zip disguised as a PDF is rejected before any parser runs.

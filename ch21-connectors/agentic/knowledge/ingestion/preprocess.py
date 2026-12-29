@@ -1,4 +1,4 @@
-"""Normalization, sensitivity classification and chunking (PRD-006: normalize, classify, chunk)."""
+"""Normalization, sensitivity classification and chunking (normalize, classify, chunk)."""
 
 from __future__ import annotations
 

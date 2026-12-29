@@ -5,7 +5,7 @@ runs from other chapters are bundled (copied) into it; its [tool.coverage.run] o
 them, which is how this script tells owned code from bundled code.
 
 Descriptions come from module docstrings; dependencies come from pyproject.toml; test counts come
-from pytest --collect-only. Run from the prd-repos folder:  python tools/gen_readmes.py
+from pytest --collect-only. Run from the monorepo root folder:  python tools/gen_readmes.py
 """
 import ast
 import re
@@ -48,7 +48,7 @@ EXTRA = {
     ),
     "ch26-platform-api": (
         "## Run with Docker Compose\n\n"
-        "Run from the `prd-repos` folder. The compose file starts Postgres 16 with pgvector, Redis, OPA, the API and the UI:\n\n"
+        "Run from the monorepo root folder. The compose file starts Postgres 16 with pgvector, Redis, OPA, the API and the UI:\n\n"
         "```bash\ndocker compose up --build\n```\n\n"
         "Host ports: API `28000`, UI `25173`, Postgres `25432`, Redis `26379`, OPA `28181`. Postgres applies the files in "
         "`database/migrations` on first start. `DEMO_SEED=true` loads the demo tenant and users. The demo password is a "
@@ -56,12 +56,12 @@ EXTRA = {
     ),
 }
 
-PRD_REF = re.compile(r"\s*\((?:[^()]*\b(?:PRD|ADR)-\d+[^()]*)\)|\s*\b(?:PRD|ADR)-\d+(?:,\s*(?:PRD|ADR)-\d+)*:?")
+ADR_REF = re.compile(r"\s*\((?:[^()]*\bADR-\d+[^()]*)\)|\s*\bADR-\d+(?:,\s*ADR-\d+)*:?")
 
 
 def strip_refs(text: str) -> str:
-    """Remove PRD and ADR identifiers so the READMEs carry no PRD references."""
-    text = PRD_REF.sub("", text)
+    """Remove ADR identifiers from the README text."""
+    text = ADR_REF.sub("", text)
     return re.sub(r"\s+([.,;:])", r"\1", text).replace(" ;", ";").strip()
 
 
@@ -113,6 +113,26 @@ def third_party(repo: Path) -> list[str]:
     return [d for d in data["project"].get("dependencies", []) if not re.match(r"(agentic-core|ch\d\d-)", d)]
 
 
+DIAGRAM_DOCS = [
+    ("architecture.md", "Architecture"),
+    ("request-flow.md", "Request flow"),
+    ("agentic-flow.md", "Agentic flow"),
+    ("mcp-agent-invocations.md", "MCP and agent invocations"),
+]
+
+
+def diagrams_section(repo: Path) -> str:
+    """The 'Architecture and flow diagrams' section: each mermaid block from docs/, with a link to its file."""
+    if not all((repo / "docs" / f).exists() for f, _ in DIAGRAM_DOCS):
+        return ""
+    parts = ["## Architecture and flow diagrams\n"]
+    for fname, label in DIAGRAM_DOCS:
+        text = (repo / "docs" / fname).read_text()
+        block = re.search(r"```mermaid\n(.*?)```", text, re.S).group(1)
+        parts.append(f"### {label}\n\n```mermaid\n{block}```\n\nSource: [`docs/{fname}`](docs/{fname})\n")
+    return "\n".join(parts)
+
+
 def header(repo: Path, chapter, title, summary) -> str:
     if chapter is None:
         return f"# {repo.name}\n\n**Shared core.** {summary}\n"
@@ -124,7 +144,7 @@ def python_readme(repo: Path, chapter, title, summary) -> str:
     rows = module_rows(repo)
     tp = third_party(repo)
     n_tests = test_count(repo)
-    parts = [header(repo, chapter, title, summary)]
+    parts = [header(repo, chapter, title, summary), diagrams_section(repo)]
     parts.append("## Contents\n\n| File | Purpose |\n|---|---|")
     parts += [f"| `{path}` | {purpose or '-'} |" for path, purpose in rows if path not in bundled]
     parts.append("")
@@ -140,7 +160,7 @@ def python_readme(repo: Path, chapter, title, summary) -> str:
     if tp:
         parts.append("## Third-party dependencies (pinned)\n\n" + "\n".join(f"- `{d}`" for d in tp) + "\n")
     parts.append(
-        "## Install\n\nThis repo installs on its own, with `agentic-core` alongside it. Run from the `prd-repos` folder:\n\n```bash\n"
+        "## Install\n\nThis repo installs on its own, with `agentic-core` alongside it. Run from the monorepo root folder:\n\n```bash\n"
         f"pip install -e agentic-core\npip install -e {repo.name}\n```\n"
     )
     if n_tests is not None:
@@ -156,7 +176,7 @@ def python_readme(repo: Path, chapter, title, summary) -> str:
 
 def ui_readme(repo: Path, chapter, title, summary) -> str:
     pages = sorted(p.name for p in (repo / "src" / "pages").rglob("*.tsx") if ".test." not in p.name)
-    parts = [header(repo, chapter, title, summary)]
+    parts = [header(repo, chapter, title, summary), diagrams_section(repo)]
     parts.append("## What the app contains\n\n"
                  "- Workspace: dashboard, agent catalogue and editor, playground (streamed run events), run timeline, approvals.\n"
                  "- Knowledge base: documents and search, term glossary, About this Project, Tools & Frameworks, Code Explainer.\n"
@@ -172,7 +192,7 @@ def ui_readme(repo: Path, chapter, title, summary) -> str:
 
 def infra_readme(repo: Path, chapter, title, summary) -> str:
     tf = sorted(str(p.relative_to(repo)) for p in (repo / "terraform").rglob("*.tf"))
-    parts = [header(repo, chapter, title, summary)]
+    parts = [header(repo, chapter, title, summary), diagrams_section(repo)]
     parts.append("## Contents\n\n"
                  "- `azure/main.bicep`: the Azure deployment. Container Apps (API with an OPA sidecar), a migration job, PostgreSQL Flexible Server 16 with pgvector allow-listed, Azure OpenAI (`gpt-4o-mini` and `text-embedding-3-small`), Azure Cache for Redis, Key Vault, Azure Container Registry and Log Analytics.\n"
                  "- `azure/main.parameters.example.json`: parameter example. Secrets are supplied at deploy time, never stored in the file.\n"

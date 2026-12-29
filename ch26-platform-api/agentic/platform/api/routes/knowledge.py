@@ -124,7 +124,7 @@ def search(body: SearchRequest, principal: Principal = Depends(require("knowledg
     )
 
 
-@router.post("/embeddings", response_model=EmbedResponse, summary="Batch embedding API (PRD-007)",
+@router.post("/embeddings", response_model=EmbedResponse, summary="Batch embedding API",
              description="Returns vectors from the configured provider (Azure OpenAI or the local hash embedder). Max 64 texts.",
              dependencies=[Depends(enforce_rate_limit)])
 def embed(body: EmbedRequest, principal: Principal = Depends(require("knowledge:read"))) -> dict:

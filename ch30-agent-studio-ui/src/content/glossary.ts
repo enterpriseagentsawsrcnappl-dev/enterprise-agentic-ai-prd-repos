@@ -59,7 +59,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     term: 'Dead-letter queue (DLQ)',
     definition: 'A holding queue for messages that failed processing too many times, so operators can inspect and replay them.',
-    where: 'Workflow and event processing (PRD-015) and connector sync failures.',
+    where: 'Workflow and event processing and connector sync failures.',
   },
   {
     term: 'Embedding',

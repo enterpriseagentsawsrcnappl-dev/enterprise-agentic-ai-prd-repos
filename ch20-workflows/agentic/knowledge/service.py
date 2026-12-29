@@ -1,6 +1,6 @@
 """Knowledge service: collections, the ingestion pipeline, tombstoning and hybrid retrieval.
 
-Pipeline (PRD-006 section 3.2): upload -> scan -> parse -> normalize -> classify ->
+Pipeline (section 3.2): upload -> scan -> parse -> normalize -> classify ->
 chunk -> embed -> index -> publish. Each step is recorded in documents.steps so the
 UI can animate progress and operators can see where a failure happened.
 

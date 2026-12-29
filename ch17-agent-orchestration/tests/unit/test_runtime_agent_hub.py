@@ -23,7 +23,7 @@ from agentic.core.config import Settings
 from agentic.core.errors import AppError
 from agentic.runtime import runtime as runtime_module
 from agentic.runtime.runtime import AgentRuntime
-from tests.unit.support_prd_003_agent_hub import FakeGateway, FakeLLM, FakeMemory, make_deps, make_hit
+from tests.unit.support_agent_hub import FakeGateway, FakeLLM, FakeMemory, make_deps, make_hit
 
 LEAVE_HIT = make_hit("c1", "Sixteen weeks of paid parental leave are provided.", score=0.9,
                      citation="policy.pdf#c1", file_name="policy.pdf", page=1)

@@ -1,4 +1,4 @@
-"""Embedding providers (PRD-007), exposed through LangChain's Embeddings interface.
+"""Embedding providers, exposed through LangChain's Embeddings interface.
 
 * AzureOpenAIEmbedder: production path. Azure OpenAI deployment of text-embedding-3-small
   (1536 dimensions) via langchain-openai.

@@ -1,4 +1,4 @@
-"""Unit tests for the LLM gateway (PRD-004). No provider, network or OPA is touched."""
+"""Unit tests for the LLM gateway. No provider, network or OPA is touched."""
 
 from __future__ import annotations
 

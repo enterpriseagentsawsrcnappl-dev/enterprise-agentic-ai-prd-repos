@@ -1,4 +1,4 @@
-"""Enterprise workflow agent (PRD-018 reference app 2), implemented as a LangGraph StateGraph.
+"""Enterprise workflow agent (reference app 2), implemented as a LangGraph StateGraph.
 
 Flow: classify intent -> lookup tickets (read-only tool) -> plan action ->
 approval gate (human-in-the-loop, LangGraph interrupt) -> execute (approved side effect only) -> summarize.

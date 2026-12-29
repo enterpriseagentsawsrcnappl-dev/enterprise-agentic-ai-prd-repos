@@ -1,4 +1,4 @@
-"""Reference application catalogue (PRD-018)."""
+"""Reference application catalogue."""
 
 REFERENCE_APPS = [
     {

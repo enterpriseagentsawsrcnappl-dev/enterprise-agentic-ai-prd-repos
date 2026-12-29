@@ -2,7 +2,7 @@
 
 Implement separate ECS Fargate and EKS modules. ECS should be the default deployment target for stateless APIs and workers. EKS should be provisioned only for approved Kubernetes-specific workloads. Both paths must consume the same immutable container images and shared observability/security conventions.
 
-Required resources to add after PRD approval:
+Required resources to add after approval:
 - ECR repositories and image scanning.
 - ECS cluster, task definitions, services, autoscaling and task IAM roles.
 - Optional EKS cluster, managed node groups, IRSA/pod identity, network policy and cluster add-ons.

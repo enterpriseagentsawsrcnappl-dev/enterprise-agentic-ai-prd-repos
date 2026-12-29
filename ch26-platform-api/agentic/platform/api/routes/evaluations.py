@@ -1,4 +1,4 @@
-"""Evaluation suites and release gates (PRD-012)."""
+"""Evaluation suites and release gates."""
 
 from __future__ import annotations
 

@@ -1,19 +1,19 @@
 import { ArchitectureFlow } from '../../components/ArchitectureFlow';
 import { Card, PageHeader, StatusPill } from '../../components/ui';
-import { ARCHITECTURE_LAYERS, DELIVERY_PHASES, PRD_MAP, REFERENCE_APPS } from '../../content/about';
+import { ARCHITECTURE_LAYERS, DELIVERY_PHASES, CAPABILITY_MAP, REFERENCE_APPS } from '../../content/about';
 
 export function AboutPage() {
-  const implemented = PRD_MAP.filter((p) => p.status === 'Implemented').length;
+  const implemented = CAPABILITY_MAP.filter((p) => p.status === 'Implemented').length;
   return (
     <>
       <PageHeader
         eyebrow="Knowledge Base"
         title="About this Project"
-        subtitle="An enterprise agentic AI platform built from the 18 PRDs in docs/prds. It shows how agents, tools, knowledge, policy and operations fit together."
+        subtitle="An enterprise agentic AI platform built from 18 capability areas, each mapped to the module that implements it. It shows how agents, tools, knowledge, policy and operations fit together."
       />
 
       <div className="grid grid-3" style={{ marginBottom: 16 }}>
-        <Card delay={0}><div className="kpi-label">PRDs mapped</div><div className="kpi-value">{PRD_MAP.length}</div></Card>
+        <Card delay={0}><div className="kpi-label">Capability areas mapped</div><div className="kpi-value">{CAPABILITY_MAP.length}</div></Card>
         <Card delay={60}><div className="kpi-label">Marked implemented</div><div className="kpi-value">{implemented}</div></Card>
         <Card delay={120}><div className="kpi-label">Reference apps</div><div className="kpi-value">{REFERENCE_APPS.length}</div></Card>
       </div>
@@ -53,19 +53,19 @@ export function AboutPage() {
         </div>
       </Card>
 
-      <Card title="PRD coverage (docs/prds)" delay={320}>
+      <Card title="Capability coverage" delay={320}>
         <div className="table-wrap">
-          <table className="prd-table">
+          <table className="coverage-table">
             <thead>
               <tr>
-                <th scope="col">PRD</th>
+                <th scope="col">Area</th>
                 <th scope="col">Title</th>
                 <th scope="col">Implementing module</th>
                 <th scope="col">Status</th>
               </tr>
             </thead>
             <tbody>
-              {PRD_MAP.map((p) => (
+              {CAPABILITY_MAP.map((p) => (
                 <tr key={p.id}>
                   <td>{p.id}</td>
                   <td>{p.title}</td>

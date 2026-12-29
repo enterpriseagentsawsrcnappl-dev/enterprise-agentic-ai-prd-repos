@@ -1,4 +1,4 @@
-"""OpenTelemetry setup (PRD-013).
+"""OpenTelemetry setup.
 
 Spans are created for run lifecycle, model calls, tool calls and policy decisions.
 If OTEL_EXPORTER_OTLP_ENDPOINT is set, spans are exported over OTLP/HTTP to a

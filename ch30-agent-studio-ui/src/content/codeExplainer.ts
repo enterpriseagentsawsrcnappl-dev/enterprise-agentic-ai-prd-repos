@@ -14,7 +14,7 @@ export const CODE_TOPICS: CodeTopic[] = [
     title: 'Backend layout',
     purpose: 'Shows where each concern lives so a reader can find the code behind any screen or endpoint.',
     filePaths: ['ch26-platform-api/agentic/platform/api/', 'ch17-agent-orchestration/agentic/agents/', 'ch13-mcp-tool-registry/agentic/mcp/', 'ch24-knowledge-rag/agentic/knowledge/', 'ch33-policy/agentic/policy/', 'ch37-agent-memory/agentic/memory/', 'ch43-observability/agentic/observability/'],
-    snippet: `prd-repos/
+    snippet: `monorepo/
   ch26-platform-api/   FastAPI app, routers, deps (auth, RBAC, tenant context)
   ch11-agent-runtime-sdk/  contracts.py: the agent interface
   ch17-agent-orchestration/ agents/ (one file per agent), runtime/, hub/approvals

@@ -56,7 +56,7 @@ TAGS = [
     {"name": "Observability", "description": "KPIs, cost and run traces."},
     {"name": "Governance and audit", "description": "Audit log and export."},
     {"name": "Tenants and quotas", "description": "Tenant settings, quotas and usage."},
-    {"name": "Reference applications", "description": "PRD-018 reference apps with threat models and runbooks."},
+    {"name": "Reference applications", "description": "Reference applications with threat models and runbooks."},
 ]
 
 

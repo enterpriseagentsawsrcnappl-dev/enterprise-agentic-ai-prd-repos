@@ -111,7 +111,7 @@ def me(principal=Depends(current_principal)) -> UserOut:
     )
 
 
-@reference_router.get("", response_model=list[ReferenceApp], summary="PRD-018 reference applications",
+@reference_router.get("", response_model=list[ReferenceApp], summary="Reference applications",
                       description="Threat model, architecture, evaluation suite and runbook for each reference app.")
 def reference_apps(principal=Depends(current_principal)) -> list[dict]:
     return REFERENCE_APPS

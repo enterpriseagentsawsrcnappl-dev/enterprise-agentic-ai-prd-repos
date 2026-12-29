@@ -1,4 +1,4 @@
-"""Research assistant (PRD-018 reference app 1), implemented as a LangGraph StateGraph.
+"""Research assistant (reference app 1), implemented as a LangGraph StateGraph.
 
 Flow: plan -> recall -> research (parallel knowledge.search per sub-question) ->
 synthesize (LangChain chat model) -> verify (grounding check) -> remember (episodic memory).

@@ -1,4 +1,4 @@
-"""Unit tests for governed agent memory (PRD-008) against an in-memory fake database."""
+"""Unit tests for governed agent memory  against an in-memory fake database."""
 
 from __future__ import annotations
 

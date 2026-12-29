@@ -1,4 +1,4 @@
-"""Unit tests for the PRD-005 tool gateway: every check in the invocation order, with fakes for
+"""Unit tests for the tool gateway: every check in the invocation order, with fakes for
 policy (OPA), governance audit and the database. Tool execution is replaced by a fake transport,
 so no server, network or service is reached."""
 

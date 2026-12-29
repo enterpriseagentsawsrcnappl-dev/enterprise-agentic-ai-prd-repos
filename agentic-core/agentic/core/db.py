@@ -1,4 +1,4 @@
-"""PostgreSQL access with a bounded connection pool (PRD-015 / PRD-007 requirement).
+"""PostgreSQL access with a bounded connection pool.
 
 Raw SQL is used on purpose: the schema is owned by database/migrations and every
 query carries an explicit tenant_id predicate (tenant isolation at the data layer).

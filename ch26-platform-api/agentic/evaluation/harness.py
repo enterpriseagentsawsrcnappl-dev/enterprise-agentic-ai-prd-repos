@@ -1,4 +1,4 @@
-"""Evaluation and release gates (PRD-012).
+"""Evaluation and release gates.
 
 Each suite is a versioned JSON dataset in evals/datasets/. The harness runs every case
 through the same LangGraph template the runtime uses (in-memory checkpointer, no

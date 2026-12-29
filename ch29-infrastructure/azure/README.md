@@ -26,7 +26,7 @@ The API runs with `LLM_PROVIDER=azure_openai` and `EMBEDDING_PROVIDER=azure_open
 `DEMO_SEED=false` and `ALLOW_PRIVATE_EGRESS=false`, so no demo users or private
 network destinations exist in Azure.
 
-Azure replaces the AWS defaults in the PRD pack for deployment and embeddings,
+Azure replaces the AWS defaults in the original pack for deployment and embeddings,
 as requested. Bedrock and Aurora are not used.
 
 ## Prerequisites

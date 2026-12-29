@@ -2,7 +2,7 @@
 
 `web.fetch` is deliberately restricted: only hosts in the manifest allowlist are reachable,
 only https (or http to localhost in tests), and private/loopback/link-local IP literals are
-refused. This is the SSRF and egress control required by PRD-005 and the security baseline.
+refused. This is the SSRF and egress control required by the security baseline.
 The demo never opens a socket: allowlisted pages come from fixtures in samples/web/.
 
 Run standalone over stdio:  python -m agentic.mcp.servers.web_research_server

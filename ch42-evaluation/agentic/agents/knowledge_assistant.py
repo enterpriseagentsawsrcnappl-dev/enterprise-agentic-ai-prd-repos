@@ -1,4 +1,4 @@
-"""Enterprise knowledge assistant (PRD-018 reference app 3), implemented as a LangGraph StateGraph.
+"""Enterprise knowledge assistant (reference app 3), implemented as a LangGraph StateGraph.
 
 Flow: recall (memory, ACL-filtered) -> retrieve (hybrid RRF search) -> answer (LangChain
 chat model, cited) -> verify (grounding) -> remember (episodic memory, only when grounded).

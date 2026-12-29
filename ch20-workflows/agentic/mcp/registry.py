@@ -1,4 +1,4 @@
-"""MCP and tool registry (PRD-005).
+"""MCP and tool registry.
 
 Tool metadata is loaded from mcp_servers/manifest.json, which follows
 contracts/mcp/tool-contract.md. Per-tenant enablement lives in tool_states; an absent

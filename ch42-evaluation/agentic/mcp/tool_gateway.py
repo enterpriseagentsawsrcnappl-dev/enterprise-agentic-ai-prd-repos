@@ -1,6 +1,6 @@
 """Tool gateway: the only path from an agent to a tool.
 
-Order of checks for every call (PRD-005, PRD-010, security baseline):
+Order of checks for every call (security baseline):
   1. registry lookup + tenant enablement
   2. argument validation against the declared JSON Schema
   3. policy decision (OPA, fail closed) recorded in policy_decisions

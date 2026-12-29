@@ -1,4 +1,4 @@
-"""Agent runtime (PRD-002, PRD-003): executes runs, pauses for approval, resumes, cancels.
+"""Agent runtime: executes runs, pauses for approval, resumes, cancels.
 
 Each run executes on a bounded worker pool (per-process concurrency limit) with LangGraph
 checkpoints stored in PostgreSQL. Because the checkpoint lives in the database, a waiting

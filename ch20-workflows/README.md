@@ -2,11 +2,123 @@
 
 **Book chapter 20: Enterprise Multi-Agent Workflows, Resilience and Security.** Approval-gated workflow agent, registered by the host with `register_template()`.
 
+## Architecture and flow diagrams
+
+### Architecture
+
+```mermaid
+flowchart LR
+  Host["Host application (outside this chapter)"] --> Reg["register_template in agents registry"]
+  Host --> Api["approval decision API (outside this chapter)"]
+  Reg --> WA["workflow_agent build_graph"]
+  WA --> Deps["AgentDeps in common.py"]
+  Deps --> TG["ToolGateway in tool_gateway.py"]
+  Deps --> AP["ApprovalService in hub approvals.py"]
+  Deps --> LLM["LLMGateway in gateway.py"]
+  Deps --> Mem["MemoryService in memory service.py"]
+  TG --> Reg2["ToolRegistry and PolicyDecisionPoint"]
+  TG --> TP["transport_for in transports.py"]
+  TP --> Tools["ticket tool functions host-provided"]
+  TG --> Audit["AuditLog in audit.py"]
+  AP --> PG[("PostgreSQL approvals table")]
+  Api --> AP
+  Host --> CP["PostgresSaver checkpointer (host-provided)"]
+  CP --> WA
+  LLM --> Off["OfflineChatModel local stand-in"]
+```
+
+Source: [`docs/architecture.md`](docs/architecture.md)
+
+### Request flow
+
+```mermaid
+sequenceDiagram
+  participant Host as "Host API (outside this chapter)"
+  participant WG as "workflow graph"
+  participant TG as "ToolGateway"
+  participant AP as "ApprovalService"
+  participant LLM as "LLMGateway"
+  Host->>WG: invoke with message and thread_id run_id
+  WG->>TG: invoke tickets.search with approved false
+  TG-->>WG: ToolOutcome with tickets
+  WG->>WG: plan action from intent
+  alt no action needed
+    WG->>LLM: summarize facts
+  else side-effecting action
+    WG->>AP: get_or_create by gate_key
+    alt approval still pending
+      AP-->>WG: pending row created
+      WG-->>Host: graph paused with interrupt and waiting_approval
+      Host->>AP: decide approve or reject
+      Host->>WG: resume with decision
+    end
+    WG->>TG: invoke action tool with approved true when approved
+    TG-->>WG: ToolOutcome or rejected result
+    WG->>LLM: summarize facts
+  end
+  WG->>WG: remember_episode and build output
+  WG-->>Host: answer, citations, action, approval
+```
+
+Source: [`docs/request-flow.md`](docs/request-flow.md)
+
+### Agentic flow
+
+```mermaid
+stateDiagram-v2
+  [*] --> classify
+  classify --> lookup
+  lookup --> plan
+  plan --> approval_gate : action present
+  plan --> summarize : no action
+  approval_gate --> Paused : pending row and interrupt
+  Paused --> approval_gate : resumed after decision
+  approval_gate --> execute : action present
+  approval_gate --> summarize : no action
+  execute --> summarize : approved runs tool or rejected result
+  summarize --> [*]
+```
+
+Source: [`docs/agentic-flow.md`](docs/agentic-flow.md)
+
+### MCP and agent invocations
+
+```mermaid
+sequenceDiagram
+  participant WG as "workflow graph"
+  participant TG as "ToolGateway"
+  participant PDP as "PolicyDecisionPoint OPA"
+  participant TP as "InProcessTransport"
+  participant AP as "ApprovalService"
+  WG->>TG: invoke tickets.search with approved false
+  TG->>PDP: decide tool.invoke
+  PDP-->>TG: allow
+  TG->>TP: call ticket function
+  TP-->>TG: output
+  TG-->>WG: ToolOutcome succeeded
+  WG->>AP: get_or_create gate for tickets.create
+  AP-->>WG: approval row with status
+  alt status is approved
+    WG->>TG: invoke tickets.create with approved true
+    TG->>PDP: decide tool.invoke with approved true
+    alt policy reasons only approval_required
+      TG-->>WG: ToolOutcome approval_required
+    else allow
+      TG->>TP: call ticket function
+      TG-->>WG: ToolOutcome succeeded
+    end
+  else pending, rejected or expired
+    WG->>WG: execute returns rejected result, no tool call
+  end
+```
+
+Source: [`docs/mcp-agent-invocations.md`](docs/mcp-agent-invocations.md)
+
 ## Contents
 
 | File | Purpose |
 |---|---|
-| `agentic/workflows/workflow_agent.py` | Enterprise workflow agent, implemented as a LangGraph StateGraph. |
+| `agentic/workflows/workflow_agent.py` | Enterprise workflow agent (reference app 2), implemented as a LangGraph StateGraph. |
 
 ## Shared package
 
@@ -58,7 +170,7 @@ These modules are copies of the owning repo's files, so this repo runs without i
 
 ## Install
 
-This repo installs on its own, with `agentic-core` alongside it. Run from the `prd-repos` folder:
+This repo installs on its own, with `agentic-core` alongside it. Run from the monorepo root folder:
 
 ```bash
 pip install -e agentic-core

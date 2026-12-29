@@ -1,4 +1,4 @@
-"""Enterprise connectors (PRD-014): configure, test, enable, disable and sync. Plus the public sample feed."""
+"""Enterprise connectors: configure, test, enable, disable and sync. Plus the public sample feed."""
 
 from __future__ import annotations
 

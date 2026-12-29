@@ -460,7 +460,7 @@ tbody tr:hover { background: var(--surface-2); }
 :root[data-theme='light'] .snippet, .snippet-light { background: #101a33; }
 .notice-list li { margin-bottom: 6px; }
 
-.prd-table td:first-child { white-space: nowrap; font-family: var(--mono); }
+.coverage-table td:first-child { white-space: nowrap; font-family: var(--mono); }
 .phase { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .phase-badge { font-weight: 700; color: var(--accent); }
 .ref-card h3 { margin-bottom: 4px; }

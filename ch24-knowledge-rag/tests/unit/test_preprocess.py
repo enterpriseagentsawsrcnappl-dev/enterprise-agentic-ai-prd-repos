@@ -1,4 +1,4 @@
-"""Normalisation, sensitivity classification and chunking (PRD-006 normalize / classify / chunk)."""
+"""Normalisation, sensitivity classification and chunking (normalize / classify / chunk)."""
 
 import pytest
 
