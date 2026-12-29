@@ -190,11 +190,25 @@ const ToastContext = createContext<(message: string, tone?: Tone) => void>(() =>
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const nextId = useRef(1);
+  const timers = useRef<Set<number>>(new Set());
+
+  // Clear pending dismiss timers on unmount so none fires after the tree is gone.
+  useEffect(() => {
+    const pending = timers.current;
+    return () => {
+      pending.forEach((handle) => window.clearTimeout(handle));
+      pending.clear();
+    };
+  }, []);
 
   const push = useCallback((message: string, tone: Tone = 'info') => {
     const id = nextId.current++;
     setToasts((prev) => [...prev, { id, message, tone }]);
-    window.setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 4200);
+    const handle = window.setTimeout(() => {
+      timers.current.delete(handle);
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 4200);
+    timers.current.add(handle);
   }, []);
 
   return (
